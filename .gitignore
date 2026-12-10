@@ -1,0 +1,9 @@
+.DS_Store
+.claude/
+.codex/
+# 公開しない社内記録・開発用の検査
+SPEC.md
+START_PROMPT.md
+ANSWER_QA.md
+LEGAL_REVIEW.md
+tests/

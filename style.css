@@ -1,0 +1,147 @@
+/* テーマ色（変えてよいのはここだけ。白地の文字とのコントラスト比 4.5:1 以上） */
+:root{--primary:#0f766e;--primary-hover:#115e59;--primary-soft:#e6f6f3;--primary-line:#a7ddd4;--primary-deep:#134e4a;--focus:#d97706;--ink:#17222d;--text:#17222d;--muted:#4f5f6b;--paper:#fff;--bg:#f5f8f8;--line:#d3dedd;--danger:#b42318;--good:#087443;--hl:#c2410c;font-family:Outfit,'BIZ UDPGothic',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
+button,a{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--primary);color:#fff}.primary:hover{background:var(--primary-hover)}
+.secondary{background:var(--primary-soft);color:var(--primary-deep);border:1px solid var(--primary-line)}
+.ghost{background:transparent;color:var(--primary-deep);text-decoration:underline}
+.danger{color:var(--danger)}
+button:focus-visible,a:focus-visible,math-field:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.emoji-icon{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji'}
+
+/* ===== HOME（高校入試対策シリーズ共通スタート画面） ===== */
+.home{height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,3fr) minmax(360px,2fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,5vh,56px) clamp(28px,6vw,96px)}
+.start{display:grid;place-items:center;text-align:center}
+.start-in{max-width:650px}
+.title{font-size:clamp(1.65rem,3.1vw,2.6rem);line-height:1.35;margin:0 0 32px}
+.start .primary{font-size:1.15rem;padding:16px 36px}
+.about{display:block;margin-top:20px;color:var(--primary-deep)}
+.history-card{min-height:0;border:1px solid var(--line);border-radius:20px;background:#fff;padding:clamp(18px,3vh,30px);display:flex;flex-direction:column;box-shadow:0 8px 24px #24364712}
+.history-card h2{margin:0 0 16px}
+.history-list{min-height:0;flex:1;overflow-y:auto}
+.history-item{padding:12px 0;border-bottom:1px solid #edf1f2}
+.history-card hr{width:100%;border:0;border-top:1px solid var(--line);margin:16px 0}
+.notice{color:var(--muted)}
+
+/* ===== QUESTION ===== */
+/* 手書きの道具（右下に固定）と重ならないよう、右の「ヒント・解説」の下だけをあける。左の問題カードは下まで使って図を大きく */
+.screen{height:100dvh;overflow:hidden;padding:clamp(10px,1.8vh,22px) clamp(16px,3.5vw,56px) 12px;display:flex;flex-direction:column;gap:10px}
+.screen>.top{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:16px;flex:0 0 auto}
+.screen>.top>b:nth-child(2){text-align:center}
+.screen>.top>:last-child{text-align:right}
+.now-score{color:var(--primary-deep)}
+.progress{height:10px;background:#d6e6e3;border-radius:99px;overflow:hidden;margin:0 clamp(120px,10vw,150px);flex:0 0 auto}
+.progress i{display:block;height:100%;background:var(--primary)}
+.problem.work-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:16px;flex:1;min-height:0;overflow:hidden}
+.question-card,.support-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;min-height:0}
+.question-card{padding:clamp(12px,2vh,22px) clamp(14px,1.6vw,24px);display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.prompt{font-size:1.08rem;line-height:1.6;flex:0 0 auto}
+.figure-wrap{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;border:1px solid #e3ecea;border-radius:12px;background:#fcfefd}
+.figure-wrap svg{width:100%;height:100%;max-height:100%;display:block}
+.answer-row{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.input-wrap{flex:1;border:2px solid var(--line);border-radius:12px;background:#fff;padding:4px 8px}
+.input-wrap:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.input-wrap math-field{width:100%;border:0;min-height:46px;font-size:1.35rem;outline:0}
+math-field::part(menu-toggle){display:none}
+.unit{font-size:1.3rem;font-weight:700;min-width:2.6em}
+.msg-row{min-height:1.4em;flex:0 0 auto;display:flex;align-items:center}
+.input-msg{color:#9a3412;font-weight:700;font-size:.95rem;border-radius:6px;padding:0 4px}
+.input-msg:empty{display:none}
+.input-msg:not(:empty)+.help{display:none}
+.msg-row .help{font-size:.85rem;color:var(--muted)}
+.input-msg.flash{animation:msgflash .5s ease}@keyframes msgflash{0%{background:#fde68a}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.input-msg.flash{animation:none}}
+.answer-row [data-insert]{border:1px solid var(--line);background:#fff;min-width:52px;text-decoration:none;color:var(--primary-deep);font-size:1.05rem;flex:0 0 auto}
+.answer-row #submit{min-width:clamp(110px,11vw,160px);font-size:1.05rem;flex:0 0 auto;min-height:52px}
+.support-card{padding:16px;display:flex;flex-direction:column;overflow:hidden;margin-bottom:68px}
+.support-card h3{margin:0 0 10px;font-size:1.05rem}
+.hint-button{width:100%;margin:0 0 10px}
+.support-scroll{flex:1 1 auto;min-height:2.5rem;overflow-y:auto;scrollbar-gutter:stable;padding-right:4px;position:relative}
+/* 枠からあふれたら、上下に影と「▼ 続きがあります」を出す（スクロールできることが分かるように） */
+.support-scroll.has-above{box-shadow:inset 0 10px 8px -8px #17222d40}
+.support-scroll.has-more{box-shadow:inset 0 -12px 10px -8px #17222d45}
+.support-scroll.has-above.has-more{box-shadow:inset 0 10px 8px -8px #17222d40,inset 0 -12px 10px -8px #17222d45}
+.support-scroll.has-more::after{content:'▼ 下に続きがあります（スクロール）';position:sticky;bottom:0;display:block;margin-top:4px;padding:4px 8px;text-align:center;font-size:.8rem;font-weight:700;color:var(--primary-deep);background:#ffffffee;border-top:1px solid var(--primary-line);border-radius:8px 8px 0 0}
+.hint-step{display:block;margin:0 0 10px;padding:10px 12px;background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:12px;line-height:1.65;color:#2f4040}
+.hint-step-badge{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 8px 4px 0;border-radius:50%;background:var(--primary);color:#fff;font-size:.82rem;font-weight:700}
+.feedback{background:#eef8f1;border-left:4px solid #248344;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem;line-height:1.55}
+.feedback p{margin:.3em 0}
+.feedback.bad{background:#fff1f0;border-color:var(--danger)}
+.feedback.unfinished{background:#fff7e6;border-color:#b45309}.feedback.unfinished>b{color:#92400e}
+.feedback.notation{background:#f5f0ff;border-color:#6d28d9}.feedback.notation>b{color:#5b21b6}
+.feedback.neg{background:#fffbeb;border-color:#a16207}
+.feedback-msg{font-weight:700}
+.feedback .solution{margin:.4em 0;padding:.4em .6em;background:#ffffffb3;border-radius:8px}
+.support-card>#next{flex:0 0 auto;margin-top:8px}
+
+/* 図（SVG）。強調は「太さ＋破線＋色」で、色だけに頼らない */
+.fig .ln{stroke:#1f2937;stroke-width:2.2;stroke-linecap:round;fill:none}
+.fig .ln.dash{stroke-dasharray:7 6}
+.fig .ln.tick,.fig .ln.mark{stroke-width:2}
+.fig .amark{stroke:#334155;stroke-width:1.8;fill:none}
+.fig .dot{fill:#111827}
+.fig .lb{fill:#111827;font-family:Outfit,'BIZ UDPGothic',sans-serif;font-weight:600}
+.fig .hl{stroke:var(--hl);stroke-width:5;stroke-dasharray:12 5}
+.fig .amark.hl{stroke-width:4.5;stroke-dasharray:none}
+
+/* 手書き（square-roots-master と同じ部品） */
+#handwriting-fixed-mount{position:fixed;right:24px;bottom:10px;z-index:30}
+.handwriting-tools{display:flex;gap:8px;padding:8px;background:#ffffffed;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #17222d24}
+.handwriting-tools[hidden]{display:none!important}
+.handwriting-button{min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--primary-line);background:#fff;color:var(--primary-deep);font-weight:700}
+.handwriting-button.is-active{background:var(--primary);color:#fff;border-color:var(--primary)}.handwriting-button.clear-button{color:var(--danger)}.handwriting-button:disabled{opacity:.45;cursor:not-allowed}
+.handwriting-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;touch-action:none;z-index:20;display:none}.handwriting-canvas.is-active{display:block}
+button,math-field,input,textarea,select,a,[role=button],label{position:relative;z-index:40}
+
+/* ===== RESULT ===== */
+.result-screen{max-width:980px;margin:auto;padding-bottom:22px}
+.result-msg{text-align:center;margin:0;font-weight:700}
+.score{text-align:center;font-size:2.6rem;margin:4px;font-weight:700}
+.result-list{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 20px}
+.review{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.result-actions{display:flex;gap:10px}
+.result-actions button{flex:1;font-size:1.05rem;padding:14px 18px}
+
+/* ===== このアプリについて ===== */
+.legal-screen{max-width:900px;margin:auto;height:100dvh;overflow:hidden;padding:22px;display:flex;flex-direction:column;gap:12px}
+body.legal-body{overflow:hidden}
+.legal-screen h1{margin:0}
+.legal-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.legal-panel{line-height:1.75;flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
+.legal-panel h2{margin:1.25rem 0 .4rem}.legal-panel h2:first-child{margin-top:0}
+.legal-panel p{margin:.4rem 0}.legal-panel ul{margin:.4rem 0;padding-left:1.5rem}
+.legal-panel code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--primary-soft);padding:.1rem .3rem;border-radius:4px}
+.license-copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+
+/* 紙吹雪・お知らせ */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift,0),105vh) rotate(540deg);opacity:.85}}
+.mj-warning{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:70;background:#fff7e6;border:1px solid #b45309;border-radius:12px;padding:8px 14px;max-width:90vw}
+
+/* 仮想キーボードが出ている間（html.vk-open）は、高さ固定をゆるめて入力欄・決定・判定をキーボードの上へ（兄弟アプリと同じ） */
+html.vk-open,html.vk-open body{height:auto;min-height:100%;overflow:auto}
+html.vk-open body{padding-bottom:var(--vk-height,0px)}
+html.vk-open .screen,html.vk-open .problem.work-layout,html.vk-open .question-card,html.vk-open .support-card{height:auto;overflow:visible}
+html.vk-open .figure-wrap{height:240px;flex:none}
+html.vk-open .support-scroll{flex:none;max-height:none;overflow:visible}
+html.vk-open .support-scroll::after{display:none}
+html.vk-open .support-card{margin-bottom:0}
+
+@media (max-height:820px) and (min-width:901px){.prompt{font-size:1rem;line-height:1.5}.feedback{padding:8px 10px;margin:6px 0;line-height:1.45;font-size:.9rem}.question-card{gap:6px}}
+@media (max-height:700px) and (min-width:901px){.question-card{padding:10px 14px}.support-card{padding:12px}.screen>.top button{min-height:44px;padding:6px 12px}.screen{gap:7px}.input-wrap math-field{min-height:40px}.answer-row #submit,.answer-row [data-insert]{min-height:46px}.hint-button{min-height:40px;margin-bottom:8px}.support-card h3{margin-bottom:6px}}
+@media (max-width:900px){
+  body{overflow:auto}
+  .home{height:auto;min-height:100dvh;overflow:auto;grid-template-columns:1fr;padding:20px}.start{min-height:45dvh}.history-card{min-height:330px}
+  .screen{height:auto;min-height:100dvh;overflow:visible;padding-bottom:96px}
+  .problem.work-layout{grid-template-columns:1fr;overflow:visible}
+  .question-card{overflow:visible}.figure-wrap{flex:none;aspect-ratio:16/9;height:auto}
+  .support-card{min-height:210px;margin-bottom:0}.progress{margin:0}
+  .answer-row{flex-wrap:wrap}.answer-row .input-wrap{flex:1 1 220px}
+  #handwriting-fixed-mount{right:12px;bottom:12px}
+  .legal-screen{height:auto;min-height:100dvh;overflow:visible}
+}
