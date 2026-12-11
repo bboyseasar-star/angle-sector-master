@@ -87,6 +87,9 @@
     setTimeout(() => layer.remove(), 2600);
   }
 
+  // 確認のモーダル（modal-dialog.js）が開いている間は、決定・ヒント・ホーム・次へを受け付けない
+  const modalOpen = () => !!window.AppModal?.isOpen?.();
+
   /* ---------- HOME ---------- */
   function home() {
     state = { screen: 'HOME' };
@@ -95,8 +98,11 @@
     const statusText = x => (x.status === 'clear' ? 'クリア' : x.status === 'interrupted' ? '中断' : '挑戦中');
     app.innerHTML = `<section class="home"><div class="start"><div class="start-in"><h1 class="title"><span class="emoji-icon">👹</span> 高校入試対策シリーズ<br>～大問2・図形の角・おうぎ形～</h1><button class="primary" id="start">▶ スタート！</button><a class="about" href="legal.html">このアプリについて</a></div></div><aside class="history-card"><h2>学習の履歴</h2><div class="history-list">${h.length ? h.map(x => `<div class="history-item"><strong>${Number(x.score) || 0} / ${Number(x.total) || TOTAL}</strong>　${statusText(x)}<br><small>${esc(x.when)}</small></div>`).join('') : '<p class="notice">まだ記録はありません。</p>'}</div><hr><button class="ghost danger" id="reset">この端末の記録を消す</button></aside></section>`;
     document.querySelector('#start').onclick = () => begin('normal');
-    document.querySelector('#reset').onclick = () => {
-      if (confirm('このアプリの記録だけを消します。よろしいですか？')) { store.del(KEYS.course); store.del(KEYS.history); home(); }
+    document.querySelector('#reset').onclick = async () => {
+      if (modalOpen()) return;
+      const ok = await AppModal.confirm('このアプリの記録だけを消します。\nよろしいですか？', { title: '記録を消す？',  okLabel: '消す', cancelLabel: 'やめる', tone: 'danger' });
+      if (!ok || state.screen !== 'HOME') return;
+      store.del(KEYS.course); store.del(KEYS.history); home();
     };
   }
 
@@ -237,7 +243,8 @@
     typeset(box).then(() => { box.lastElementChild?.scrollIntoView?.({ block: 'nearest' }); updateMore(); });
     updateMore();
   }
-  function showHint() {
+  async function showHint() {
+    if (modalOpen()) return;
     const q = state.qs[state.i];
     if (state.locked) return;
     if (state.hints < 2) {
@@ -247,7 +254,10 @@
       if (state.hints === 2) document.querySelector('#hint').textContent = 'ヒント（答え）';
       return;
     }
-    if (confirm('⚠️ 次のヒントは答えだよ！')) {
+    const at = state.i;
+    const ok = await AppModal.confirm('答えを見ると、この問題は不正解で確定します。', { title: '⚠️ 次のヒントは答えだよ！', okLabel: '答えを見る', cancelLabel: 'やめる', tone: 'warn' });
+    // 待っている間に画面や問題が変わっていたら何もしない（ギブアップは1回だけ）
+    if (ok && state.screen === 'QUESTION' && state.i === at && state.qs[at] === q && !state.locked && state.hints === 2) {
       state.hints = 3;
       addHint(q.hints[2], 3);
       setHighlight(q.hintHighlights[2]);
@@ -256,7 +266,7 @@
   }
 
   function submit() {
-    if (state.locked) return;
+    if (modalOpen() || state.locked) return;
     const q = state.qs[state.i];
     const mf = document.querySelector('#answer');
     const raw = mf ? String(mf.value || '') : '';
@@ -318,6 +328,7 @@
     const top = document.querySelector('.now-score');
     if (top) top.textContent = `得点 ${state.answers.filter(a => a.ok).length}`;
     document.querySelector('#next').onclick = () => {
+      if (modalOpen()) return;
       if (Date.now() - (state.lockedAt || 0) < NEXT_GUARD_MS) return; // 採点直後の Enter・↵ で読み飛ばさない
       state.i++;
       state.locked = false;
@@ -332,11 +343,17 @@
     setTimeout(() => { if (!document.documentElement.classList.contains('vk-open')) document.querySelector('#next')?.focus({ preventScroll: false }); }, NEXT_GUARD_MS);
   }
 
-  function quit() {
-    if (state.mode === 'normal') {
-      if (!confirm('中断してホームへ戻りますか？（ここまでの記録は「中断」として残ります）')) return;
-      addHistory(state.answers.filter(a => a.ok).length, 'interrupted');
-    } else if (!confirm('復習をやめてホームへ戻りますか？')) return;
+  async function quit() {
+    if (modalOpen()) return;
+    const s = state;
+    if (s.mode === 'normal') {
+      const ok = await AppModal.confirm('ここまでの記録は「中断」として残ります。', { title: 'ホームへ戻る？',  okLabel: 'ホームへ戻る', cancelLabel: '続ける' });
+      if (!ok || state !== s || s.screen !== 'QUESTION') return;
+      addHistory(s.answers.filter(a => a.ok).length, 'interrupted');
+    } else {
+      const ok = await AppModal.confirm('復習をやめて、ホームへ戻ります。', { title: 'ホームへ戻る？',  okLabel: 'ホームへ戻る', cancelLabel: '続ける' });
+      if (!ok || state !== s || s.screen !== 'QUESTION') return;
+    }
     home();
   }
 

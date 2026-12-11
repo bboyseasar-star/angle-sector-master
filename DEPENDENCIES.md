@@ -9,7 +9,7 @@
 
 CDN読込時には、配信元へIPアドレス、User-Agent、Referer等の通常のアクセス情報が送信されます。学習履歴・答案・手書き内容を送る独自通信はありません。CDNが利用できない場合、数式入力・表示が正常に動作しない可能性があります（数式表示の部品が読めないときは、画面上部に読みこみ直しの案内を出します）。追加のnpm依存・画像・音声・外部APIはありません。図はプログラムで描くSVG、紙吹雪はCSSだけで作っています。
 
-読み込み順: `grader-core.js` → `nyushi-core.js` → `questions.js` → MathLive → `handwriting-overlay.js` → `main.js`（MathLiveは`body`末尾、MathJaxは`head`で非同期）。
+読み込み順: `grader-core.js` → `nyushi-core.js` → `questions.js` → MathLive → `handwriting-overlay.js` → `modal-dialog.js` → `main.js`（MathLiveは`body`末尾、MathJaxは`head`で非同期）。
 
 ## 同梱している自作ファイル
 
@@ -18,5 +18,6 @@ CDN読込時には、配信元へIPアドレス、User-Agent、Referer等の通�
 |`grader-core.js`|入力欄の設定|MIT（LICENSE。作者が権利を有する独自プログラム）|
 |`nyushi-core.js`|数・π を含む答えの採点|MIT（同上）|
 |`handwriting-overlay.js`|手書きメモ|MIT（同上）|
+|`modal-dialog.js`|画面の真ん中に出す確認のモーダル（ブラウザ標準の確認ダイアログの代わり）|MIT（同上）|
 
-同梱の `grader-core.js`・`nyushi-core.js`・`handwriting-overlay.js` は作成者による自作のプログラムで、第三者のコードを含みません。上記のMIT Licenseの対象（作者が権利を有する独自プログラム）に含まれます。
+同梱の `grader-core.js`・`nyushi-core.js`・`handwriting-overlay.js`・`modal-dialog.js` は作成者による自作のプログラムで、第三者のコードを含みません。上記のMIT Licenseの対象（作者が権利を有する独自プログラム）に含まれます。

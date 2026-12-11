@@ -145,3 +145,5 @@ html.vk-open .support-card{margin-bottom:0}
   #handwriting-fixed-mount{right:12px;bottom:12px}
   .legal-screen{height:auto;min-height:100dvh;overflow:visible}
 }
+
+@media (max-width:900px){html.vk-open .figure-wrap{aspect-ratio:auto;width:100%}}
